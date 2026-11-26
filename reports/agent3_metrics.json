@@ -1,0 +1,13 @@
+{
+  "agent": "gate_agent",
+  "model": "DecisionTreeClassifier",
+  "dataset": "synthetic combined agent scores",
+  "n_samples": 3000,
+  "accuracy": 0.9733333333333334,
+  "f1": 0.9778761061946902,
+  "thresholds": {
+    "metrics_risk": 0.65,
+    "code_vuln": 0.7,
+    "block_score": 1.1
+  }
+}
