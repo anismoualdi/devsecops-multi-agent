@@ -10,7 +10,17 @@ import pandas as pd
 
 from ..config import DEFECT_SAMPLE, METRICS_FEATURES, RAW_DIR
 
-TARGET_ALIASES = ["defect", "defective", "bug", "label", "target", "is_defect"]
+TARGET_ALIASES = [
+    "defect",
+    "defects",
+    "defective",
+    "bug",
+    "bug_count",
+    "defect_count",
+    "label",
+    "target",
+    "is_defect",
+]
 
 FEATURE_ALIASES = {
     "loc": ["loc", "locode", "total_loc", "ncloc", "lines_of_code"],
@@ -52,6 +62,19 @@ def _canonicalize(df):
             out[feature] = pd.to_numeric(df[column], errors="coerce")
         else:
             out[feature] = 0.0
+
+    # Derived features for real PROMISE datasets (e.g. JM1).
+    if out["comment_ratio"].eq(0).all():
+        comment_col = _find_column(df, ["locomment", "lo_comment", "comment_lines"])
+        if comment_col is not None:
+            comments = pd.to_numeric(df[comment_col], errors="coerce").fillna(0)
+            out["comment_ratio"] = comments / out["loc"].replace(0, 1)
+
+    if out["max_nesting"].eq(0).all():
+        branch_col = _find_column(df, ["branchcount", "branch_count", "branches"])
+        if branch_col is not None:
+            out["max_nesting"] = pd.to_numeric(df[branch_col], errors="coerce").fillna(0)
+
     return out.fillna(0.0)
 
 
