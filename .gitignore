@@ -1,7 +1,16 @@
 data/raw/
+data/processed/
 *.pt
 *.bin
 *.pkl
+*.joblib
 __pycache__/
 .ipynb_checkpoints/
 .env
+.venv/
+venv/
+models/*
+!models/.gitkeep
+reports/audit_*.json
+reports/latest_audit.json
+.DS_Store

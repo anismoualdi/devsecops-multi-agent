@@ -1,0 +1,25 @@
+{"code": "def mean(values):\n    if not values:\n        return 0\n    return sum(values) / len(values)\n", "label": 0, "language": "mixed"}
+{"code": "def login(u, p):\n    password = 'admin123'\n    return check(u, password)\n", "label": 1, "language": "mixed"}
+{"code": "def verify(cert):\n    return requests.get(url, verify=False)\n", "label": 1, "language": "mixed"}
+{"code": "function greet(name) {\n  return `Hello ${name}`;\n}\n", "label": 0, "language": "mixed"}
+{"code": "int square(int x) {\n    return x * x;\n}\n", "label": 0, "language": "mixed"}
+{"code": "API_KEY = 'sk_live_1234567890abcdef'\ndef call():\n    return requests.get(url, headers={'key': API_KEY})\n", "label": 1, "language": "mixed"}
+{"code": "void read() {\n    char buf[64];\n    gets(buf);\n}\n", "label": 1, "language": "mixed"}
+{"code": "def parse(text):\n    import yaml\n    return yaml.load(text)\n", "label": 1, "language": "mixed"}
+{"code": "def add(a, b):\n    return a + b\n", "label": 0, "language": "mixed"}
+{"code": "def safe_parse(text):\n    import yaml\n    return yaml.safe_load(text)\n", "label": 0, "language": "mixed"}
+{"code": "int main() {\n    char buf[8];\n    scanf(\"%s\", buf);\n    return 0;\n}\n", "label": 1, "language": "mixed"}
+{"code": "def load_config(path):\n    import json\n    with open(path, encoding='utf-8') as f:\n        return json.load(f)\n", "label": 0, "language": "mixed"}
+{"code": "def calc(expr):\n    return eval(expr)\n", "label": 1, "language": "mixed"}
+{"code": "public void run(String cmd) throws Exception {\n    Runtime.getRuntime().exec(cmd);\n}\n", "label": 1, "language": "mixed"}
+{"code": "def sort_items(items):\n    return sorted(items, key=lambda x: x['name'])\n", "label": 0, "language": "mixed"}
+{"code": "def deserialize(raw):\n    import marshal\n    return marshal.loads(raw)\n", "label": 1, "language": "mixed"}
+{"code": "def load(data):\n    import pickle\n    return pickle.loads(data)\n", "label": 1, "language": "mixed"}
+{"code": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n", "label": 0, "language": "mixed"}
+{"code": "void copy(char *src) {\n    char buf[10];\n    strcpy(buf, src);\n}\n", "label": 1, "language": "mixed"}
+{"code": "def is_even(n):\n    return n % 2 == 0\n", "label": 0, "language": "mixed"}
+{"code": "def render(req):\n    return subprocess.call(req, shell=True)\n", "label": 1, "language": "mixed"}
+{"code": "function bad(x) {\n  document.body.innerHTML = x;\n}\n", "label": 1, "language": "mixed"}
+{"code": "def run(cmd):\n    import os\n    os.system(cmd)\n", "label": 1, "language": "mixed"}
+{"code": "def query(name):\n    sql = 'SELECT * FROM users WHERE name = ' + name\n    return db.execute(sql)\n", "label": 1, "language": "mixed"}
+{"code": "def query(name):\n    return db.execute('SELECT * FROM users WHERE name = ?', (name,))\n", "label": 0, "language": "mixed"}
