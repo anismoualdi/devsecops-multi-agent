@@ -1,5 +1,6 @@
 {
   "agent": "gate_agent",
+  "generated_at": "2026-11-26T21:00:09",
   "model": "DecisionTreeClassifier",
   "dataset": "synthetic combined agent scores",
   "n_samples": 3000,

@@ -8,6 +8,7 @@ and the tree learns it, giving an interpretable PASS/BLOCK verdict.
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 import joblib
@@ -80,6 +81,7 @@ class GateAgent:
 
         metrics = {
             "agent": self.name,
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
             "model": "DecisionTreeClassifier",
             "dataset": "synthetic combined agent scores",
             "n_samples": int(n_samples),

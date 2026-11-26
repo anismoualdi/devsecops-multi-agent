@@ -251,9 +251,11 @@ metrics = compute_metrics((test_out.predictions, test_out.label_ids))
 print(metrics)
 
 os.makedirs("repo/reports", exist_ok=True)
+from datetime import datetime
 report = {
     **metrics,
     "agent": "code_agent",
+    "generated_at": datetime.now().isoformat(timespec="seconds"),
     "model": "microsoft/codebert-base",
     "dataset": "CodeXGLUE defect detection" if USE_REAL else "bundled sample",
     "n_train": len(train_ds),

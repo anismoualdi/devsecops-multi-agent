@@ -6,6 +6,7 @@ tabular metrics (LOC, cyclomatic complexity, comment ratio, ...).
 
 import argparse
 import json
+from datetime import datetime
 from pathlib import Path
 
 import joblib
@@ -71,6 +72,7 @@ class MetricsAgent:
 
         metrics = {
             "agent": self.name,
+            "generated_at": datetime.now().isoformat(timespec="seconds"),
             "model": "RandomForestClassifier",
             "dataset": "NASA/PROMISE (or bundled sample)",
             "n_samples": int(len(X)),
