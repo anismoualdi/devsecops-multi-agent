@@ -1,31 +1,31 @@
 {
   "agent": "metrics_agent",
-  "generated_at": "2026-11-26T21:03:41",
+  "generated_at": "2026-11-27T19:20:41",
   "model": "RandomForestClassifier",
   "dataset": "NASA/PROMISE (or bundled sample)",
   "n_samples": 10885,
   "n_features": 7,
-  "accuracy": 0.7005878030859662,
-  "precision": 0.3054054054054054,
-  "recall": 0.428842504743833,
-  "f1": 0.35674822415153906,
-  "roc_auc": 0.6313136203118178,
+  "accuracy": 0.7310800881704629,
+  "precision": 0.3001949317738791,
+  "recall": 0.2922201138519924,
+  "f1": 0.29615384615384616,
+  "roc_auc": 0.60394029902357,
   "confusion_matrix": [
     [
-      1681,
-      514
+      1836,
+      359
     ],
     [
-      301,
-      226
+      373,
+      154
     ]
   ],
   "feature_importances": {
-    "loc": 0.5050313681954074,
-    "cyclomatic": 0.1225568941186573,
+    "loc": 0.5091791971807026,
+    "cyclomatic": 0.12344251588058745,
     "num_functions": 0.0,
-    "comment_ratio": 0.2468522397961608,
-    "max_nesting": 0.12555949788977455,
+    "comment_ratio": 0.24173871881082137,
+    "max_nesting": 0.12563956812788846,
     "avg_line_length": 0.0,
     "num_imports": 0.0
   }
