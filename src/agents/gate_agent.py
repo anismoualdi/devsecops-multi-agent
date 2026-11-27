@@ -131,7 +131,7 @@ class GateAgent:
         if metrics_risk > THRESHOLDS["metrics_risk"]:
             reasons.append("high static-metric defect risk")
         if code_vuln > THRESHOLDS["code_vuln"]:
-            reasons.append("vulnerable code detected by transformer")
+            reasons.append("code risk detected by transformer + static rules")
         if metrics_risk + 1.1 * code_vuln > THRESHOLDS["block_score"]:
             reasons.append("combined risk above release-gate threshold")
         if verdict == "PASS":
