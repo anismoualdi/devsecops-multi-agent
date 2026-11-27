@@ -81,14 +81,12 @@ tests/               smoke tests
 
 ## Team workflow (3 people)
 
-Never push directly to `main`. One branch per person, then a Pull Request.
-
 | Person | GitHub | Branch | Scope |
 |---|---|---|---|
 | Anis | `anismoualdi` | `feature/agent3-gate-orchestrator` | Agent 3, orchestrator, demo, merges |
-| Teammate A | `ouaisBZ5` | `feature/agent1-random-forest` | Agent 1, defect data |
-| Teammate B | `dbl-ab` | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
-
+| Ouais | `ouaisBZ5` | `feature/agent1-random-forest` | Agent 1, defect data |
+| Abdurrahman
+ | `dbl-ab` | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
 Daily commands:
 
 ```bash
@@ -101,8 +99,6 @@ git add .
 git commit -m "agent1: <what you did>"
 git push
 ```
-
-Then open a Pull Request on GitHub and assign Anis as reviewer.
 
 ## Tests
 
