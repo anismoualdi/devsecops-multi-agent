@@ -1,9 +1,11 @@
 """Agent 2 - source-code vulnerability detection with a Transformer.
 
 In production/demo the agent loads the fine-tuned CodeBERT model from the
-Hugging Face Hub (``dbl-ab/codebert-vuln``). If ``transformers`` is not
-installed, the model cannot be reached, or there is no network, it falls back
-to a transparent static heuristic so the pipeline never breaks.
+Hugging Face Hub (``dbl-ab/codebert-vuln``). The transformer probability is
+blended 50/50 with the static security rules below, which keeps the score
+honest on short/out-of-distribution snippets where the model tends to saturate.
+If ``transformers`` is not installed, the model cannot be reached, or there is
+no network, it falls back to the static heuristic so the pipeline never breaks.
 """
 
 import argparse
@@ -95,25 +97,37 @@ class CodeAgent:
             "reasons": reasons,
         }
 
+    TRANSFORMER_WEIGHT = 0.5
+    HEURISTIC_WEIGHT = 0.5
+
     def predict_code(self, code, file="<string>"):
+        heuristic = self._heuristic(code)
         pipe = self._load_pipeline()
         if pipe is not None:
             try:
                 output = pipe(code[:4000])[0]
-                vuln = _to_vulnerability(output.get("label", ""), output.get("score", 0.0))
+                transformer_vuln = _to_vulnerability(
+                    output.get("label", ""), output.get("score", 0.0)
+                )
+                blended = (
+                    self.TRANSFORMER_WEIGHT * transformer_vuln
+                    + self.HEURISTIC_WEIGHT * heuristic["code_vuln"]
+                )
                 return {
                     "agent": self.name,
                     "file": file,
-                    "code_vuln": round(vuln, 4),
-                    "method": "transformer",
+                    "code_vuln": round(blended, 4),
+                    "method": "transformer+heuristic",
+                    "transformer_score": round(transformer_vuln, 4),
+                    "heuristic_score": heuristic["code_vuln"],
                     "label": output.get("label"),
+                    "reasons": heuristic["reasons"],
                 }
             except Exception as exc:  # pragma: no cover
                 print(f"[agent2] transformer inference failed ({exc}); using heuristic")
 
-        result = self._heuristic(code)
-        result["file"] = file
-        return result
+        heuristic["file"] = file
+        return heuristic
 
     def predict_file(self, path):
         path = Path(path)
