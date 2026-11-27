@@ -43,20 +43,27 @@ use it automatically when its columns can be mapped.
 
 ## Agent 2 (Transformer) — Google Colab
 
-Agent 2 is fine-tuned in the cloud:
+Two notebooks are available:
 
-1. Open `notebooks/02_agent2_transformer_colab.ipynb` in
-   [Google Colab](https://colab.research.google.com).
+| Notebook | Dataset | Model repo | Purpose |
+|---|---|---|---|
+| `notebooks/02_agent2_transformer_colab.ipynb` | CodeXGLUE defect detection | `dbl-ab/codebert-vuln` | Baseline (already executed) |
+| `notebooks/03_agent2_diversevul_colab.ipynb` | DiverseVul (security vulnerabilities) | `dbl-ab/codebert-vuln-diversevul` | Security-specific retraining |
+
+1. Open the notebook in [Google Colab](https://colab.research.google.com).
 2. Runtime → Change runtime type → **T4 GPU**.
-3. Create a free [Hugging Face](https://huggingface.co/join) account.
-4. Run all cells. The model is pushed to `dbl-ab/codebert-vuln`.
-5. Put `reports/agent2_metrics.json` back into the repository.
+3. Add a Hugging Face **write** token to Colab Secrets as `HF_TOKEN`.
+4. Run all cells. The model is pushed to the repo shown above.
+5. Put `reports/agent2_metrics.json` (and the baseline JSON for the DiverseVul
+   run) back into the repository.
 
-`src/agents/code_agent.py` loads `dbl-ab/codebert-vuln` automatically and
-blends the transformer probability 50/50 with the static security rules. The
-blend stops short/out-of-distribution snippets from saturating to a false
-positive; if the model or `transformers` is unavailable the agent falls back to
-the rules alone, so the demo never breaks.
+`src/agents/code_agent.py` loads the model id from `CODEBERT_MODEL_ID`
+(default `dbl-ab/codebert-vuln`) and blends the transformer probability 50/50
+with the static security rules. The blend stops short/out-of-distribution
+snippets from saturating to a false positive; if the model or `transformers` is
+unavailable the agent falls back to the rules alone, so the demo never breaks.
+After the DiverseVul PR is merged, set
+`CODEBERT_MODEL_ID="dbl-ab/codebert-vuln-diversevul"` to use the new model.
 
 ## Project structure
 
@@ -67,7 +74,7 @@ src/agents/          the three agents
 src/data/            dataset loaders
 src/orchestrator.py  runs all agents over a repo
 demo/app.py          Streamlit UI
-notebooks/           Agent 1 notebook + Agent 2 Colab notebook
+notebooks/           Agent 1 notebook + Agent 2 CodeXGLUE/DiverseVul notebooks
 reports/             metrics JSON written by each agent
 tests/               smoke tests
 ```
@@ -80,7 +87,7 @@ Never push directly to `main`. One branch per person, then a Pull Request.
 |---|---|---|---|
 | Anis | `anismoualdi` | `feature/agent3-gate-orchestrator` | Agent 3, orchestrator, demo, merges |
 | Teammate A | `ouaisBZ5` | `feature/agent1-random-forest` | Agent 1, defect data |
-| Teammate B | `dbl-ab` | `feature/agent2-transformer` | Agent 2, Colab, HF model |
+| Teammate B | `dbl-ab` | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
 
 Daily commands:
 
@@ -111,11 +118,12 @@ python -m pytest -q
 - Agent 3 is trained on synthetic combined agent scores because no public
   dataset labels repositories as "deploy/block"; its labelling rule encodes the
   release policy and the tree makes it interpretable.
-- Agent 2 is fine-tuned on CodeXGLUE **defect** detection, not a
+- Agent 2's baseline is fine-tuned on CodeXGLUE **defect** detection, not a
   security-specific dataset. Its held-out test metrics are modest
   (accuracy ≈ 0.59, F1 ≈ 0.62, ROC-AUC ≈ 0.67) and the raw model saturates on
   very short snippets; the 50/50 blend with static security rules keeps the
-  demo meaningful. Retraining on a security dataset such as DiverseVul is the
-  main improvement for future work.
+  demo meaningful. `notebooks/03_agent2_diversevul_colab.ipynb` retrains the
+  same architecture on DiverseVul (security vulnerabilities) and writes a
+  before/after comparison for the report.
 - Vulnerability detection is a decision aid, not a replacement for a full
   security review.
