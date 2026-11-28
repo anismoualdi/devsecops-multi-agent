@@ -1,0 +1,16 @@
+{
+  "agent": "code_agent",
+  "model": "microsoft/codebert-base",
+  "dataset": "google/code_x_glue_cc_defect_detection",
+  "n_train": 21854,
+  "n_validation": 2732,
+  "n_test": 2732,
+  "epochs": 3,
+  "evaluation_split": "test",
+  "test_loss": 0.621911346912384,
+  "accuracy": 0.5871156661786238,
+  "precision": 0.5395146235220909,
+  "recall": 0.6908366533864542,
+  "f1": 0.6058700209643606,
+  "roc_auc": 0.6588656882288044
+}
