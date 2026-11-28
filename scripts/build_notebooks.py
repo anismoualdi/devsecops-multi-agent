@@ -295,7 +295,7 @@ AGENT2_DIVERSEVUL = notebook(
 # Agent 2 — CodeBERT on DiverseVul (security vulnerabilities)
 
 Fine-tunes `microsoft/codebert-base` on the **DiverseVul** dataset and pushes
-the model to `dbl-ab/codebert-vuln-diversevul`.
+the model to `dbl-ab/codebert-diversevul`.
 
 **Before running:** Runtime → Change runtime type → **T4 GPU**.
 Add your Hugging Face **write** token to Colab Secrets as `HF_TOKEN`
@@ -377,7 +377,7 @@ from transformers import (
 
 DATASET_ID = "bstee615/diversevul"
 BASE_MODEL = "microsoft/codebert-base"
-HF_REPO = "dbl-ab/codebert-vuln-diversevul"
+HF_REPO = "dbl-ab/codebert-diversevul"
 MAX_LEN = 512
 SEED = 42
 
@@ -538,6 +538,7 @@ If you hit a CUDA OOM: set `per_device_train_batch_size=4` and
             """
 training_args = TrainingArguments(
     output_dir="./codebert-diversevul",
+    hub_model_id=HF_REPO,
     num_train_epochs=3,
     per_device_train_batch_size=8,
     per_device_eval_batch_size=16,
@@ -702,12 +703,15 @@ print("Saved repo/reports/agent2_baseline_diversevul.json")
             "markdown",
             """
 ## 11. Push the model and tokenizer to the Hugging Face Hub
+
+`TrainingArguments(hub_model_id=HF_REPO)` controls the target repo; do not pass
+the repo id as the first positional argument to `trainer.push_to_hub`.
 """,
         ),
         cell(
             "code",
             """
-trainer.push_to_hub(HF_REPO, commit_message="CodeBERT fine-tuned on DiverseVul")
+trainer.push_to_hub(commit_message="CodeBERT fine-tuned on DiverseVul")
 tokenizer.push_to_hub(HF_REPO, commit_message="Tokenizer for CodeBERT DiverseVul")
 print(f"Model: https://huggingface.co/{HF_REPO}")
 """,

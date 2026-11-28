@@ -21,7 +21,9 @@ VULN_SAMPLE = SAMPLES_DIR / "vuln_sample.jsonl"
 RF_MODEL_PATH = MODELS_DIR / "rf_defect.joblib"
 GATE_MODEL_PATH = MODELS_DIR / "gate_tree.joblib"
 
-CODEBERT_MODEL_ID = os.environ.get("CODEBERT_MODEL_ID", "dbl-ab/codebert-vuln")
+CODEBERT_MODEL_ID = os.environ.get(
+    "CODEBERT_MODEL_ID", "dbl-ab/codebert-diversevul"
+)
 
 METRICS_FEATURES = [
     "loc",

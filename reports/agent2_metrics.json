@@ -1,7 +1,7 @@
 {
   "agent": "code_agent",
   "model": "microsoft/codebert-base",
-  "hf_repo": "dbl-ab/codebert-vuln-diversevul",
+  "hf_repo": "dbl-ab/codebert-diversevul",
   "dataset": "bstee615/diversevul",
   "n_train": 45435,
   "n_validation": 5607,
