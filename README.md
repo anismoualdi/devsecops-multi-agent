@@ -87,20 +87,8 @@ tests/               smoke tests
 |---|---|---|---|
 | Anis | `anismoualdi` | `feature/agent3-gate-orchestrator` | Agent 3, orchestrator, demo, merges |
 | Ouais | `ouaisBZ5` | `feature/agent1-random-forest` | Agent 1, defect data |
-| Abdurrahman
- | `dbl-ab` | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
-Daily commands:
+ | Abdurrahman | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
 
-```bash
-git checkout main
-git pull origin main
-git checkout <your-branch>
-git merge main
-# ... work ...
-git add .
-git commit -m "agent1: <what you did>"
-git push
-```
 
 ## Tests
 
