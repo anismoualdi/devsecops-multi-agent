@@ -48,7 +48,7 @@ Two notebooks are available:
 | Notebook | Dataset | Model repo | Purpose |
 |---|---|---|---|
 | `notebooks/02_agent2_transformer_colab.ipynb` | CodeXGLUE defect detection | `dbl-ab/codebert-vuln` | Baseline (already executed) |
-| `notebooks/03_agent2_diversevul_colab.ipynb` | DiverseVul (security vulnerabilities) | `dbl-ab/codebert-vuln-diversevul` | Security-specific retraining |
+| `notebooks/03_agent2_diversevul_colab.ipynb` | DiverseVul (security vulnerabilities) | `dbl-ab/codebert-diversevul` | Security-specific retraining |
 
 1. Open the notebook in [Google Colab](https://colab.research.google.com).
 2. Runtime → Change runtime type → **T4 GPU**.
@@ -58,12 +58,14 @@ Two notebooks are available:
    run) back into the repository.
 
 `src/agents/code_agent.py` loads the model id from `CODEBERT_MODEL_ID`
-(default `dbl-ab/codebert-vuln`) and blends the transformer probability 50/50
-with the static security rules. The blend stops short/out-of-distribution
+(default `dbl-ab/codebert-diversevul`) and blends the transformer probability
+50/50 with the static security rules. The blend stops short/out-of-distribution
 snippets from saturating to a false positive; if the model or `transformers` is
 unavailable the agent falls back to the rules alone, so the demo never breaks.
-After the DiverseVul PR is merged, set
-`CODEBERT_MODEL_ID="dbl-ab/codebert-vuln-diversevul"` to use the new model.
+
+The DiverseVul model is hosted at `dbl-ab/codebert-diversevul`. The earlier
+`dbl-ab/codebert-vuln-diversevul` repo is empty/unused because of a Hub
+push-target bug; do not point the config at it.
 
 ## Project structure
 
@@ -118,8 +120,10 @@ python -m pytest -q
   security-specific dataset. Its held-out test metrics are modest
   (accuracy ≈ 0.59, F1 ≈ 0.62, ROC-AUC ≈ 0.67) and the raw model saturates on
   very short snippets; the 50/50 blend with static security rules keeps the
-  demo meaningful. `notebooks/03_agent2_diversevul_colab.ipynb` retrains the
-  same architecture on DiverseVul (security vulnerabilities) and writes a
-  before/after comparison for the report.
+  demo meaningful. The DiverseVul fine-tune is the default model
+  (`dbl-ab/codebert-diversevul`): on the same 5,793-row DiverseVul test split it
+  reaches accuracy ≈ 0.73, F1 ≈ 0.60 and ROC-AUC ≈ 0.78, versus F1 ≈ 0.52 and
+  ROC-AUC ≈ 0.59 for the old model. The notebook writes a before/after
+  comparison for the report.
 - Vulnerability detection is a decision aid, not a replacement for a full
   security review.

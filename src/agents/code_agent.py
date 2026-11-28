@@ -1,7 +1,7 @@
 """Agent 2 - source-code vulnerability detection with a Transformer.
 
 In production/demo the agent loads the fine-tuned CodeBERT model from the
-Hugging Face Hub (``dbl-ab/codebert-vuln``). The transformer probability is
+Hugging Face Hub (``dbl-ab/codebert-diversevul``). The transformer probability is
 blended 50/50 with the static security rules below, which keeps the score
 honest on short/out-of-distribution snippets where the model tends to saturate.
 If ``transformers`` is not installed, the model cannot be reached, or there is
