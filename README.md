@@ -87,7 +87,7 @@ tests/               smoke tests
 |---|---|---|---|
 | Anis | `anismoualdi` | `feature/agent3-gate-orchestrator` | Agent 3, orchestrator, demo, merges |
 | Ouais | `ouaisBZ5` | `feature/agent1-random-forest` | Agent 1, defect data |
- | Abdurrahman | `feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
+| Abdurrahman |`dbl-ab` |`feature/agent2-transformer`, `feature/agent2-diversevul` | Agent 2, Colab, HF models |
 
 
 ## Tests
