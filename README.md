@@ -70,8 +70,8 @@ push-target bug; do not point the config at it.
 ## Project structure
 
 ```
-data/samples/        tiny offline datasets (committed)
-data/raw/            full datasets (gitignored)
+data/samples/        tiny offline datasets
+data/raw/            full datasets
 src/agents/          the three agents
 src/data/            dataset loaders
 src/orchestrator.py  runs all agents over a repo
